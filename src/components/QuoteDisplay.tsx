@@ -31,12 +31,12 @@ export function QuoteDisplay() {
         isChangingQuote ? "opacity-0 scale-95" : "opacity-100 scale-100"
       )}>
         <blockquote className="space-y-6">
-          <p className="font-headline text-3xl md:text-5xl lg:text-6xl text-primary leading-tight italic">
+          <p className="font-headline text-3xl md:text-5xl lg:text-6xl text-primary leading-tight">
             &ldquo;{quote.text}&rdquo;
           </p>
           <footer className="flex flex-col items-center">
             <div className="w-12 h-1 bg-accent/40 rounded-full mb-4" />
-            <cite className="font-body text-lg md:text-xl font-bold not-italic tracking-wide text-primary/80 uppercase">
+            <cite className="font-body text-lg md:text-xl font-bold italic tracking-wide text-primary/80 uppercase">
               {quote.author}
             </cite>
           </footer>
