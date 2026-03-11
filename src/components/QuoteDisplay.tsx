@@ -1,17 +1,13 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { RefreshCcw, Sparkles, Loader2 } from 'lucide-react';
+import { RefreshCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { getRandomQuote, type Quote } from '@/lib/quotes';
-import { motivationalQuoteInterpretation } from '@/ai/flows/motivational-quote-interpretation-flow';
 import { cn } from '@/lib/utils';
 
 export function QuoteDisplay() {
   const [quote, setQuote] = useState<Quote | null>(null);
-  const [interpretation, setInterpretation] = useState<string | null>(null);
-  const [isLoadingInsight, setIsLoadingInsight] = useState(false);
   const [isChangingQuote, setIsChangingQuote] = useState(false);
 
   useEffect(() => {
@@ -20,27 +16,10 @@ export function QuoteDisplay() {
 
   const handleNewQuote = () => {
     setIsChangingQuote(true);
-    setInterpretation(null);
     setTimeout(() => {
       setQuote(getRandomQuote());
       setIsChangingQuote(false);
     }, 300);
-  };
-
-  const handleGetInsight = async () => {
-    if (!quote) return;
-    setIsLoadingInsight(true);
-    try {
-      const result = await motivationalQuoteInterpretation({
-        quote: quote.text,
-        author: quote.author
-      });
-      setInterpretation(result.interpretation);
-    } catch (error) {
-      console.error("Failed to get AI insight:", error);
-    } finally {
-      setIsLoadingInsight(false);
-    }
   };
 
   if (!quote) return null;
@@ -73,36 +52,7 @@ export function QuoteDisplay() {
           <RefreshCcw className={cn("mr-2 h-5 w-5", isChangingQuote && "animate-spin")} />
           Nuova Citazione
         </Button>
-
-        <Button 
-          onClick={handleGetInsight}
-          disabled={isLoadingInsight || !!interpretation}
-          variant="outline"
-          size="lg"
-          className="border-primary/20 text-primary hover:bg-primary/5 rounded-full px-8 py-6 h-auto text-lg font-bold shadow-sm transition-all"
-        >
-          {isLoadingInsight ? (
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-          ) : (
-            <Sparkles className="mr-2 h-5 w-5" />
-          )}
-          {interpretation ? "Analisi AI Completata" : "Approfondimento AI"}
-        </Button>
       </div>
-
-      {interpretation && (
-        <Card className="w-full mt-12 overflow-hidden border-none shadow-xl bg-white/60 backdrop-blur-sm animate-fade-in">
-          <CardContent className="p-8 text-left space-y-4">
-            <div className="flex items-center gap-2 text-accent font-bold uppercase tracking-tighter text-sm">
-              <Sparkles className="h-4 w-4" />
-              Riflessione dell'Esperto
-            </div>
-            <p className="font-body text-lg leading-relaxed text-primary/90 italic border-l-4 border-accent pl-6">
-              {interpretation}
-            </p>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }
