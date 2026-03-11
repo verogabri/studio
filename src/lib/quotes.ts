@@ -63,6 +63,10 @@ export const quotes: Quote[] = [
   {
     text: "Tutto ciò che abbiamo sempre desiderato è dall'altra parte della paura.",
     author: "George Addair"
+  },
+  {
+    text: "Si dovrebbe pensare più a far bene che a star bene: e così si finirebbe anche a star meglio.",
+    author: "Alessandro Manzoni"
   }
 ];
 
