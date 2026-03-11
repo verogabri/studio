@@ -47,7 +47,7 @@ export function QuoteDisplay() {
         <Button 
           onClick={handleNewQuote}
           size="lg"
-          className="bg-accent hover:bg-accent/90 text-white rounded-full px-8 py-6 h-auto text-lg font-bold shadow-lg transition-all hover:scale-105"
+          className="bg-accent hover:bg-accent/90 text-white rounded-md px-8 py-6 h-auto text-lg font-bold shadow-lg transition-all hover:scale-105"
         >
           <RefreshCcw className={cn("mr-2 h-5 w-5", isChangingQuote && "animate-spin")} />
           Nuova Citazione
